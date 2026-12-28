@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-27T12:26:42.223Z",
+  "generatedAt": "2026-12-28T12:28:08.239Z",
   "sourceType": "json",
   "importReport": {
     "sourceRows": 0,
@@ -11,7 +11,7 @@
     "duplicateRows": [],
     "invalidRows": [],
     "missingRequiredFields": {},
-    "generatedAt": "2026-12-27T12:26:42.214Z",
+    "generatedAt": "2026-12-28T12:28:08.226Z",
     "source": "/home/runner/work/estack.ca/estack.ca/data/products/source.json",
     "duplicatesSkipped": [],
     "affiliateLinksRejected": []
