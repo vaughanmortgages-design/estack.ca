@@ -1,8 +1,10 @@
 /* Public banner inventory. No customer emails, invoices, or credentials here.
    Add an approved, paid campaign only after confirming available dates.
    start/end use ISO UTC dates YYYY-MM-DD; end is EXCLUSIVE.
+   Placements run exactly 30 days: end must be start + 30 days.
+   width/height are the image's actual pixel dimensions (reserved before load).
    Example (not active):
-   {slot:"compact", advertiser:"Example", image:"/assets/ads/example.webp",
+   {slot:"compact", advertiser:"Example", image:"/assets/ads/example.webp", width:300, height:250,
     alt:"Example business", url:"https://example.com/", start:"2027-01-01", end:"2027-01-31"}
    Only one campaign per slot may be active at a time. */
 (function(){
@@ -14,18 +16,30 @@ function day(value){
   const t=Date.parse(value+"T00:00:00Z");
   return Number.isFinite(t)&&new Date(t).toISOString().slice(0,10)===value?t:NaN;
 }
+const THIRTY_DAYS=30*24*60*60*1000;
 function eligible(c,now){
   if(!c||!slots.has(c.slot)||typeof c.advertiser!=="string"||!c.advertiser.trim()||typeof c.alt!=="string"||!c.alt.trim()||typeof c.image!=="string"||!/^\/assets\/ads\/[a-zA-Z0-9_-]+\.(png|jpe?g|webp|gif)$/i.test(c.image))return false;
+  if(!Number.isInteger(c.width)||c.width<=0||!Number.isInteger(c.height)||c.height<=0)return false;
   try { const u=new URL(c.url);if(u.protocol!=="https:"||u.username||u.password)return false; } catch {return false;}
   const from=day(c.start),until=day(c.end);
-  return Number.isFinite(from)&&Number.isFinite(until)&&from<until&&now>=from&&now<until;
+  if(!Number.isFinite(from)||!Number.isFinite(until)||until-from!==THIRTY_DAYS)return false;
+  return now===undefined||(now>=from&&now<until);
+}
+/* Report overlapping bookings for a slot before anything renders. Back-to-back
+   bookings (one starts on the other's exclusive end date) do not overlap. When
+   bookings do overlap, the earlier booking keeps the slot for its full term. */
+for(const key of slots){
+  const booked=campaigns.filter(c=>c&&c.slot===key&&eligible(c)).sort((a,b)=>day(a.start)-day(b.start));
+  for(let i=1;i<booked.length;i++){
+    if(day(booked[i].start)<day(booked[i-1].end))console.error("Banner inventory conflict: slot \""+key+"\" bookings "+booked[i-1].start+" to "+booked[i-1].end+" and "+booked[i].start+" to "+booked[i].end+" overlap; the earlier booking keeps the slot.");
+  }
 }
 const regions=[...document.querySelectorAll("[data-es-ad-slot]")].map(el=>({el,key:el.dataset.esAdSlot,initial:[...el.childNodes].map(node=>node.cloneNode(true)),initialHidden:el.hidden,current:null}));
 function refresh(){
   const now=Date.now();
   for(const r of regions){
-    const valid=campaigns.filter(c=>c.slot===r.key&&eligible(c,now));
-    const c=valid.length===1?valid[0]:null;
+    const valid=campaigns.filter(c=>c&&c.slot===r.key&&eligible(c,now));
+    const c=valid.length?valid.slice().sort((a,b)=>day(a.start)-day(b.start))[0]:null;
     if(c===r.current)continue;
     r.current=c;
     r.el.replaceChildren();
@@ -34,8 +48,8 @@ function refresh(){
       r.el.hidden=r.initialHidden;continue;
     }
     const label=document.createElement("span");label.className="es-ad-label";label.textContent="Advertisement · "+c.advertiser;
-    const link=document.createElement("a");link.href=c.url;link.rel="sponsored nofollow noopener noreferrer";link.target="_blank";link.className="es-ad-paid-link";
-    const img=document.createElement("img");img.src=c.image;img.alt=c.alt;img.loading="lazy";img.decoding="async";
+    const link=document.createElement("a");link.href=new URL(c.url).href;link.rel="sponsored nofollow noopener noreferrer";link.target="_blank";link.className="es-ad-paid-link";
+    const img=document.createElement("img");img.src=c.image;img.alt=c.alt;img.width=c.width;img.height=c.height;img.loading="lazy";img.decoding="async";
     link.append(img);r.el.append(label,link);r.el.hidden=false;
   }
 }
