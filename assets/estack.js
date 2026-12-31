@@ -89,11 +89,3 @@ if(location.pathname.endsWith('/windsor-ai-review-canada.html')){
     h1.insertAdjacentElement('afterend',offer);
   }
 }
-
-// AFN was re-approved through Awin in September 2026. Upgrade any legacy AFN destination to the current tracked Awin link.
-const afnAffiliate='https://www.awin1.com/cread.php?awinmid=128135&awinaffid=2936205';
-document.querySelectorAll('a[href*="advancefundsnetwork.com"]').forEach(link=>{
-  link.setAttribute('href',afnAffiliate);
-  link.setAttribute('target','_blank');
-  link.setAttribute('rel','sponsored nofollow noopener');
-});

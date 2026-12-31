@@ -34,7 +34,6 @@ Source of truth: live Affiliate Link Vault, reconciled with the repository affil
 | Neo HISA | Financial Tools | https://cmi.rocks/go/6a42f0d6cf40e | Tracked path token: 6a42f0d6cf40e | loans.html; partner-directory.html | See Details | Implemented |
 | Debt Rehab Canada | Debt Solutions | https://cmi.rocks/go/6a46bc8e5792f | Tracked path token: 6a46bc8e5792f | loans.html; partner-directory.html | Learn More | Implemented |
 | LeadScout | Loan Matching | https://leadscout.ca/?ref=ZX3kIzQG | ref=ZX3kIzQG | index.html; loans.html; deals.html; partner-directory.html | Compare Options | Implemented |
-| Advanced Funds Network CA | Business Funding | https://www.awin1.com/cread.php?awinmid=128135&awinaffid=2936205 | awinmid=128135; awinaffid=2936205 | business-funding-now.html; loans.html; partner-directory.html | View Offer | Implemented |
 | World Businesses for Sale | Business Marketplace | https://www.awin1.com/cread.php?awinmid=116725&awinaffid=2936205 | awinmid=116725; awinaffid=2936205 | business-financing.html; partner-directory.html | Explore Listings and Selling Options | Implemented |
 | Sprott Money | Bullion | https://www.sprottmoney.ca/?acc=paul-maladrino-5887a | acc=paul-maladrino-5887a | index.html; bullion.html; deals.html; partner-directory.html | View Bullion Options | Implemented |
 | Kitco | Bullion | https://www.awin1.com/cread.php?s=3795009&v=84579&q=505826&r=2936205 | s=3795009; v=84579; q=505826; r=2936205 | bullion.html; deals.html; partner-directory.html | See Today’s Price | Implemented |

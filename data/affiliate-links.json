@@ -70,16 +70,6 @@
     "approved": true
   },
   {
-    "name": "Advanced Funds Network",
-    "category": "Business Funding",
-    "country": "CA",
-    "network": "AWIN",
-    "affiliateUrl": "https://www.awin1.com/cread.php?awinmid=128135&awinaffid=2936205",
-    "logo": "/assets/logos/advanced-funds-network.png",
-    "description": "Business financing partner route for Canadian companies.",
-    "approved": true
-  },
-  {
     "name": "SmartCredit",
     "category": "Credit Monitoring",
     "country": "CA & USA",
